@@ -35,6 +35,11 @@ class URL_Endpoint extends Base {
 		$no_qty      = str_replace( '{qty}', '', $link );
 		$instance    = wponion_endpoint( 'quickbuy' );
 
+		// An empty rule would match every URL of the site (settings never saved, or endpoint left blank).
+		if ( '' === $link ) {
+			return;
+		}
+
 		// Quick Buy URL With Qty
 		$instance->add_rewrite_rule( $link, $value_types );
 
