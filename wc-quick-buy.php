@@ -19,7 +19,8 @@ defined( 'ABSPATH' ) || exit;
 
 defined( 'WCQB_FILE' ) || define( 'WCQB_FILE', __FILE__ );
 defined( 'WCQB_VERSION' ) || define( 'WCQB_VERSION', '2.8.4' );
-defined( 'WCQB_NAME' ) || define( 'WCQB_NAME', __( 'Quick Buy For WooCommerce', 'wc-quick-buy' ) );
+// Not translated here: translations must not load before `init` (WP 6.7+). See bootstrap.php.
+defined( 'WCQB_NAME' ) || define( 'WCQB_NAME', 'Quick Buy For WooCommerce' );
 
 if ( file_exists( __DIR__ . '/vendor/autoload.php' ) ) {
 	require_once __DIR__ . '/vendor/autoload.php';

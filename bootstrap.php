@@ -38,20 +38,39 @@ if ( ! class_exists( 'WC_Quick_Buy' ) ) {
 			);
 			$options['settings_page'] = array(
 				'option_name'    => '_wc_quick_buy',
-				'framework_desc' => __( 'Add Quick buy button to redirect user to checkout / cart immediately when he click quick buy button', 'wc-quick-buy' ),
+				'framework_desc' => '', // Translated in register_settings_page().
 				'theme'          => 'wp',
 				'is_single_page' => 'submenu',
 				'ajax'           => true,
 				'search'         => false,
 				'assets'         => array( 'wcqb-admin-script', 'wcqb-admin-style' ),
 				'menu'           => array(
-					'page_title' => WCQB_NAME,
-					'menu_title' => __( 'Quick Buy', 'wc-quick-buy' ),
+					'page_title' => '', // Translated in register_settings_page().
+					'menu_title' => '', // Translated in register_settings_page().
 					'submenu'    => 'woocommerce',
 					'menu_slug'  => 'quick-buy',
 				),
 			);
 			parent::__construct( $options );
+		}
+
+		/**
+		 * Delays the settings page setup to `init`, so its translations are not loaded too early.
+		 */
+		protected function _settings_init() {
+			add_action( 'init', array( $this, 'register_settings_page' ), 0 );
+		}
+
+		/**
+		 * Adds the translated labels and sets up the settings page.
+		 */
+		public function register_settings_page() {
+			$settings                       = $this->option( 'settings_page' );
+			$settings['framework_desc']     = __( 'Add Quick buy button to redirect user to checkout / cart immediately when he click quick buy button', 'wc-quick-buy' );
+			$settings['menu']['page_title'] = __( 'Quick Buy For WooCommerce', 'wc-quick-buy' );
+			$settings['menu']['menu_title'] = __( 'Quick Buy', 'wc-quick-buy' );
+			$this->set_option( 'settings_page', $settings );
+			parent::_settings_init();
 		}
 
 		/**
@@ -103,14 +122,21 @@ if ( ! class_exists( 'WC_Quick_Buy' ) ) {
 		 */
 		public function admin_init() {
 			if ( vsp_is_admin() && ! vsp_is_ajax() ) {
-				wponion_plugin_links( $this->file() )
-					->action_link_before( 'settings', __( 'Settings', 'wc-quick-buy' ), admin_url( 'admin.php?page=quick-buy' ) )
-					->action_link_after( 'sysinfo', __( 'System Info', 'wc-quick-buy' ), admin_url( 'admin.php?page=quick-buy&container-id=sysinfo' ) )
-					->row_link( __( '📚 F.A.Q', 'wc-quick-buy' ), 'https://wordpress.org/plugins/woocommerce-quick-buy/faq' )
-					->row_link( __( '📦 View On Github', 'wc-quick-buy' ), 'https://github.com/varunsridharan/woocommerce-quick-buy' )
-					->row_link( __( '📝 Report An Issue', 'wc-quick-buy' ), 'https://github.com/varunsridharan/woocommerce-quick-buy/issues' )
-					->row_link( __( '💁🏻 Donate', 'wc-product-subtitle', 'wc-quick-buy' ), 'https://paypal.me/varunsridharan' );
+				add_action( 'init', array( $this, 'register_plugin_links' ) );
 			}
+		}
+
+		/**
+		 * Adds the links shown on the Plugins screen.
+		 */
+		public function register_plugin_links() {
+			wponion_plugin_links( $this->file() )
+				->action_link_before( 'settings', __( 'Settings', 'wc-quick-buy' ), admin_url( 'admin.php?page=quick-buy' ) )
+				->action_link_after( 'sysinfo', __( 'System Info', 'wc-quick-buy' ), admin_url( 'admin.php?page=quick-buy&container-id=sysinfo' ) )
+				->row_link( __( '📚 F.A.Q', 'wc-quick-buy' ), 'https://wordpress.org/plugins/woocommerce-quick-buy/faq' )
+				->row_link( __( '📦 View On Github', 'wc-quick-buy' ), 'https://github.com/varunsridharan/woocommerce-quick-buy' )
+				->row_link( __( '📝 Report An Issue', 'wc-quick-buy' ), 'https://github.com/varunsridharan/woocommerce-quick-buy/issues' )
+				->row_link( __( '💁🏻 Donate', 'wc-product-subtitle', 'wc-quick-buy' ), 'https://paypal.me/varunsridharan' );
 		}
 	}
 }
