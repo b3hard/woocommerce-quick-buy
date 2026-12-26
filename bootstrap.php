@@ -136,7 +136,7 @@ if ( ! class_exists( 'WC_Quick_Buy' ) ) {
 				->row_link( __( '📚 F.A.Q', 'wc-quick-buy' ), 'https://wordpress.org/plugins/woocommerce-quick-buy/faq' )
 				->row_link( __( '📦 View On Github', 'wc-quick-buy' ), 'https://github.com/varunsridharan/woocommerce-quick-buy' )
 				->row_link( __( '📝 Report An Issue', 'wc-quick-buy' ), 'https://github.com/varunsridharan/woocommerce-quick-buy/issues' )
-				->row_link( __( '💁🏻 Donate', 'wc-product-subtitle', 'wc-quick-buy' ), 'https://paypal.me/varunsridharan' );
+				->row_link( __( '💁🏻 Donate', 'wc-quick-buy' ), 'https://paypal.me/varunsridharan' );
 		}
 	}
 }
