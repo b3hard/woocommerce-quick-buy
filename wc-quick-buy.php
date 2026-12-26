@@ -34,6 +34,13 @@ if ( function_exists( 'wponion_load' ) ) {
 	wponion_load( __DIR__ . '/vendor/wponion/wponion' );
 }
 
+// Declares support for WooCommerce High-Performance Order Storage (the plugin never reads or writes orders).
+add_action( 'before_woocommerce_init', function () {
+	if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
+		\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', WCQB_FILE, true );
+	}
+} );
+
 if ( ! function_exists( 'wc_quick_buy_init' ) ) {
 	/**
 	 * Inits WC Quick Buy Plugin Once VSP Framework is Loaded.
