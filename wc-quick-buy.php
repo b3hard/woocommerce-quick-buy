@@ -3,7 +3,7 @@
  * Plugin Name:       Quick Buy For WooCommerce
  * Plugin URI:        https://wordpress.org/plugins/woocommerce-quick-buy/
  * Description:       Add Quick buy button to redirect user to checkout / cart immediately when he click quick buy button
- * Version:           2.8.4
+ * Version:           2.8.5
  * Author:            Varun Sridharan
  * Author URI:        http://varunsridharan.in
  * Text Domain:       wc-quick-buy
@@ -12,13 +12,13 @@
  * GitHub Plugin URI: https://github.com/varunsridharan/woocommerce-quick-buy
  * Domain Path:       /i18n
  * WC requires at least: 3.0
- * WC tested up to: 6.2.0
+ * WC tested up to: 11.4.1
  */
 
 defined( 'ABSPATH' ) || exit;
 
 defined( 'WCQB_FILE' ) || define( 'WCQB_FILE', __FILE__ );
-defined( 'WCQB_VERSION' ) || define( 'WCQB_VERSION', '2.8.4' );
+defined( 'WCQB_VERSION' ) || define( 'WCQB_VERSION', '2.8.5' );
 // Not translated here: translations must not load before `init` (WP 6.7+). See bootstrap.php.
 defined( 'WCQB_NAME' ) || define( 'WCQB_NAME', 'Quick Buy For WooCommerce' );
 

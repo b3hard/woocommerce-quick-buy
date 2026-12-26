@@ -5,8 +5,8 @@ Plugin URL: https://wordpress.org/plugins/woocommerce-quick-buy/
 Tags: Woocommerce,wc,Quick buy,add to cart,affiliate, cart, checkout, commerce, configurable, digital, download, downloadable, e-commerce, ecommerce, inventory, reports, sales, sell, shipping, shop, shopping, stock, store, tax, variable, widgets, woothemes, wordpress ecommerce
 Donate link: http://paypal.me/varunsridharan23
 Requires at least: 3.0
-Tested up to: 5.9
-Stable tag: 2.8.4
+Tested up to: 7.2
+Stable tag: 2.8.5
 Requires PHP: 7.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html  
@@ -128,6 +128,14 @@ Please open an issue at <a href="https://github.com/varunsridharan/woocommerce-q
 
 
 == Changelog ==
+
+= 2.8.5 26/12/2026 =
+* Fixed : "Translation loading triggered too early" notice (WordPress 6.7+)
+* Fixed : Donate link text domain
+* Added : High-Performance Order Storage (HPOS) compatibility declaration
+* Tested : WordPress 7.2
+* Tested : WooCommerce 11.4.1
+* Tested : PHP 8.1 & 8.3
 
 = 2.8.4 12/02/2022 =
 * Updated : Filterd XSS attacks in Strings
